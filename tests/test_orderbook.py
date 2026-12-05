@@ -91,7 +91,9 @@ def test_random_operations_keep_invariants(sequence):
         if kind == "limit":
             oid, fills = b.submit_limit(owner, side, price, qty, 0)
             if oid is not None:
-                original[oid] = qty
+                # part of the order may already have traded on arrival (as the taker);
+                # only the remainder rests, so count maker fills against that
+                original[oid] = b.live[oid].qty
         elif kind == "ioc":
             fills = b.submit_ioc(owner, side, qty, price, 0)
         elif kind == "market":

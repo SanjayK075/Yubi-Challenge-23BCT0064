@@ -18,8 +18,9 @@ build fails, the run step fails with "image not found"; fix the build error firs
 
 The build installs pinned dependencies and **runs the full
 test suite** (it fails if any invariant is broken); the run executes the
-benchmark on out-of-sample data and prints the results tables. Measured time:
-about 35 s build + 20 s run (excluding the first download of the base image).
+benchmark on out-of-sample data and prints the results tables, paired statistical
+comparisons and latency. Measured time: about 35 s build + 40 s run (excluding the
+first download of the base image).
 
 To keep the output files (CSV tables, `summary.md`, chart) on your machine:
 
@@ -34,8 +35,9 @@ Python 3.12:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest        # 36 tests: unit, edge-case, property-based and invariant tests
-python run.py           # benchmark (about 20 s)
+python -m pytest        # 42 tests: unit, edge-case, property-based and invariant tests
+python run.py           # benchmark (about 40 s)
+python run.py --seeds 30  # more seeds, tighter confidence intervals (slower)
 python run.py --quick   # smaller benchmark
 python run.py tune      # re-run parameter tuning (about 6-7 min)
 ```
@@ -45,9 +47,11 @@ python run.py tune      # re-run parameter tuning (about 6-7 min)
 ```
 run.py -> mm.cli
   1. load configs/tuned_params.json (produced by `python run.py tune`)
-  2. benchmark: 3 agents x 7 market regimes x 5 unseen seeds x 2000 steps
+  2. benchmark: 3 agents x 7 market regimes x 10 unseen seeds x 2000 steps,
+     with 95% confidence intervals and paired comparisons on identical seeds
   3. arena: all 3 agents trading in the same market (toxic, volatile, spoof)
-  4. write results/ (summary.md, CSVs, chart); exit code 1 if any position-limit breach
+  4. latency: time of every decision and every simulation step (p50 / p99 / max)
+  5. write results/ (summary.md, CSVs, chart); exit code 1 if any position-limit breach
 
 Every simulation step (mm.market.Market.run):
   background liquidity refreshes  ->  spoofer (spoof regime)  ->  noise traders
@@ -66,6 +70,7 @@ src/mm/
   risk.py        RiskManager: position, size, price-band, post-only, kill switch
   backtest.py    episodes, arena, metrics (PnL, Sharpe, drawdown, markout, ...)
   tune.py        random-search tuning on tuning regimes/seeds only
+  stats.py       confidence intervals, paired bootstrap, sign test, latency percentiles
   cli.py         command-line runner and report
 configs/tuned_params.json   tuned parameters (output of `python run.py tune`)
 tests/                      unit, property-based (Hypothesis) and system invariant tests

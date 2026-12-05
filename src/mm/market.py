@@ -19,6 +19,7 @@ passive orders; every fill is recorded in a double-entry ledger.
 from __future__ import annotations
 
 import math
+import time
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -84,6 +85,7 @@ class AgentSlot:
     risk: RiskManager
     new_fills: list = field(default_factory=list)
     last_mid: float = float(START_PRICE)
+    decide_ns: list = field(default_factory=list)   # time per decision (strategy + risk check)
     # per-step records
     mtm: list = field(default_factory=list)
     position: list = field(default_factory=list)
@@ -134,6 +136,7 @@ class Market:
         self.mid_series: list[float] = []
         self.step_trades: list[Fill] = []
         self._spoof: tuple[int, int] | None = None   # (side, order id)
+        self.step_ns: list[int] = []                  # wall time per full simulation step
 
     # ------------------------------------------------------------ setup
     def _value_path(self) -> np.ndarray:
@@ -237,11 +240,13 @@ class Market:
             new_fills=tuple(slot.new_fills),
         )
         slot.new_fills.clear()
+        t0 = time.perf_counter_ns()
         try:
             quote = slot.agent.on_tick(view)
         except Exception:            # a crashing strategy must not crash the market
             quote = None
         approved = slot.risk.approve(quote if quote is not None else EMPTY_QUOTE, view)
+        slot.decide_ns.append(time.perf_counter_ns() - t0)
         self.book.cancel_all(name)
         if approved.bid_price is not None:
             self.book.submit_limit(name, BUY, approved.bid_price, approved.bid_size, t,
@@ -254,6 +259,7 @@ class Market:
     def run(self) -> "Market":
         names = list(self.slots)
         for t in range(self.steps):
+            t0 = time.perf_counter_ns()
             self.step_trades = []
             self._background(t)
             self._update_mid()
@@ -270,6 +276,7 @@ class Market:
                 pos = self.ledger.position.get(name, 0)
                 slot.position.append(pos)
                 slot.mtm.append(self.ledger.cash.get(name, 0.0) + pos * self.mid)
+            self.step_ns.append(time.perf_counter_ns() - t0)
             if self.check_invariants:
                 self.assert_invariants()
         return self
