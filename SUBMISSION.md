@@ -3,7 +3,6 @@
 **Candidate Name:** SANJAY K
 **Institution & Roll Identifier:** VIT Vellore | 23BCT0064
 **GitHub Repository Link:** [https://github.com/SanjayK075/Yubi-Challenge-23BCT0064.git]
-**Target Commit Hash:** [127a4ba4c6b816169f1dbe9346e740039a2fe6ff]
 
 ## 1. Problem Definition
 Continuously quote a bid and an ask to earn the spread while surviving inventory risk and adverse selection (informed traders filling us just before the price moves against us).
