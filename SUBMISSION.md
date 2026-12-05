@@ -1,7 +1,8 @@
-**Submission Header:** Problem 3 – Adversarial Market-Making Agent
-**Candidate Name:** [Full Name]
-**Institution & Roll Identifier:** VIT Vellore | [Roll Number]
-**GitHub Repository Link:** [URL]
+# Problem 3 – Adversarial Market-Making Agent
+
+**Candidate Name:** SANJAY K
+**Institution & Roll Identifier:** VIT Vellore | 23BCT0064
+**GitHub Repository Link:** [https://github.com/SanjayK075/Yubi-Challenge-23BCT0064.git]
 **Target Commit Hash:** [SHA]
 
 ## 1. Problem Definition
@@ -13,10 +14,10 @@ Continuously quote a bid and an ask to earn the spread while surviving inventory
 3. A risk manager clips every quote before it reaches the exchange.
 4. One command tests everything and benchmarks on unseen data.
 
-**Trade-offs:** a formula-based agent with 17 tuned parameters, not reinforcement learning: explainable line by line and harder to over-fit. Passive-only orders keep the invariants simple.
+**Trade-offs:** a formula-based agent with 17 tuned parameters, not reinforcement learning: faster to build, explainable line by line, harder to over-fit. Passive-only orders: no crossing the spread, simpler invariants.
 
 ## 3. User Interface
-Command line plus a generated report: `results/summary.md`, CSVs and a chart of quotes, inventory, PnL and toxicity.
+Command line plus a generated report: `results/summary.md`, CSVs and a chart of quotes, inventory, PnL and toxicity over time.
 
 ## 4. System Architecture & Technical Approach
 **Simulator:** hidden value follows a random walk with jumps/drift. Background liquidity quotes around a lagged value; noise traders pay up to a random distance from mid; informed traders see the value 20 steps ahead; a spoofer posts fake size. Seven regimes: three for tuning, four held out.
@@ -28,7 +29,7 @@ Command line plus a generated report: `results/summary.md`, CSVs and a chart of 
 - Avellaneda-Stoikov with a rolling horizon T: reservation r = fair − q·γσ²T; half spread = ½γσ²T + (1/γ)ln(1+γ/k).
 - Toxicity ∈ [0,1] = weighted EWMA of order-flow imbalance and fills whose 5-step markout is worse than −1 tick; it widens spread and cuts size, then decays.
 
-**Tuning:** random search (60 trials) on 0.5 × alone + 0.5 × arena score (PnL − ½ drawdown − kill penalty), seeds 0–5. Single-agent-only tuning lost on validation seeds 500–504.
+**Tuning:** random search (60 trials) on 0.5 × alone + 0.5 × arena score (PnL − ½ drawdown − kill penalty), seeds 0–5. A single-agent-only version was rejected on validation seeds 500–504.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 Checked every step in full simulations (`check_invariants=True`):
@@ -48,7 +49,7 @@ Out-of-sample seeds 1000–1004, 2000 steps, money in ticks (0.01), max position
 | volatile | **460** / 1.7 | −1222 / −2.8 | −225 / −0.3 |
 | spoof (held out) | **3408** / 12.9 | 2140 / 8.4 | 1048 / 1.9 |
 
-Trading alone, adaptive has the lowest worst drawdown in 6 of 7 regimes (toxic: 288 vs fixed 2099), with 0 kills. The fixed baseline earns more raw PnL in calm, jumpy and spoof regimes, with 3–30× the drawdown. Alone, adaptive and AS-only are close; the extra layers pay off mainly against competitors. Zero position-limit breaches in any run.
+Trading alone, adaptive has the lowest worst drawdown in 6 of 7 regimes (e.g. toxic 288 vs fixed 2099) and 0 kills. The fixed baseline earns more raw PnL in calm, jumpy and spoof regimes, with 3–30× the drawdown. Alone, adaptive and AS-only are close; the extra layers mainly pay off against competitors. Zero position-limit breaches in all runs.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - Pure Python: readability over speed (≈0.13 s per episode).
@@ -58,7 +59,7 @@ Trading alone, adaptive has the lowest worst drawdown in 6 of 7 regimes (toxic: 
 **At 10× scale:** `best()` sorts levels per call and every agent receives every trade. Remedy: cached best prices or a C++/Rust matching core, incremental updates, parallel episodes.
 
 ## 8. AI Assistance Audit Log
-Tools: Claude (Anthropic) for design, code generation and debugging.
+Tools: Claude (Anthropic) for design discussion, code generation and debugging.
 - **Volatility feedback loop (flawed logic):** the generated agent used a mid that included its own quotes, so its own skew looked like market movement. Estimated volatility rose to about 18 ticks² (true ≈ 1), the skew exploded, and the agent dumped inventory into the kill switch. Diagnosed by logging per-step state; fixed by using other participants' mid only.
 - **Misleading simulator (wrong assumption):** informed flow was only about 8% of volume, so the naive baseline won everywhere. Informed traders were strengthened before tuning.
 - **Bug:** a generated `types.py` shadowed Python's standard library; renamed.
