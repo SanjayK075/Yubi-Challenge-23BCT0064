@@ -1,0 +1,42 @@
+{
+  "score": 4434.0,
+  "trials": 60,
+  "tuning_regimes": [
+    "calm",
+    "volatile",
+    "toxic"
+  ],
+  "tuning_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "arena_seeds": [
+    0,
+    1,
+    2
+  ],
+  "objective": "0.5*alone + 0.5*arena",
+  "params": {
+    "base_size": 7,
+    "gamma": 0.0057,
+    "horizon": 18.5176,
+    "k": 0.5193,
+    "min_half_spread": 2.2706,
+    "max_half_spread": 14.1223,
+    "vol_alpha": 0.05,
+    "micro_weight": 0.5905,
+    "micro_cap": 2.555,
+    "flow_alpha": 0.0833,
+    "flow_coef": 1.1667,
+    "markout_horizon": 5,
+    "tox_alpha": 0.1,
+    "tox_flow_weight": 0.2473,
+    "tox_widen": 0.2379,
+    "tox_size_cut": 0.335,
+    "inventory_soft_limit": 17
+  }
+}
