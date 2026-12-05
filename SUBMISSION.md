@@ -6,7 +6,7 @@
 
 **GitHub Repository Link:** https://github.com/SanjayK075/Yubi-Challenge-23BCT0064
 
-**Target Commit Hash:** `afaa2180f78f7ae707414355e571e88fe0355e1b`
+**Target Commit Hash that points to the Completed Code:** f46040e6121a48502670f3aba92e504032718fcd
 
 ---
 
