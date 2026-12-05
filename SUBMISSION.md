@@ -6,8 +6,7 @@
 
 **GitHub Repository Link:** https://github.com/SanjayK075/Yubi-Challenge-23BCT0064
 
-**Target Commit Hash:** [f947e0f77ca0f76f8b50f67d76695e102529b46b](https://github.com/SanjayK075/Yubi-Challenge-23BCT0064/commit/f46040e6121a48502670f3aba92e504032718fcd)
----
+**Target Commit Hash:** [f46040e6121a48502670f3aba92e504032718fcd](https://github.com/SanjayK075/Yubi-Challenge-23BCT0064/tree/f46040e6121a48502670f3aba92e504032718fcd)
 
 ## 1. Problem Definition
 A market maker keeps a buy and a sell quote live and earns the gap. It can lose by holding too much stock when the price moves (inventory risk), or by trading with people who know where the price is going (adverse selection). Goal: earn the spread and stay safe, even against other bots.
