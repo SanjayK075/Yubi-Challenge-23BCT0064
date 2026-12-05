@@ -100,10 +100,10 @@ Timed with time.perf_counter_ns over 2000-step runs in calm, toxic and jumpy reg
 
 | Agent | Decisions timed | Decision p50 (µs) | p99 (µs) | max (µs) | Full step p50 (µs) | Step p99 (µs) | Steps/s (at p50) |
 |---|---|---|---|---|---|---|---|
-| fixed | 6000 | 4.9 | 8.4 | 150 | 51.0 | 105.9 | 19,600 |
-| as_only | 6000 | 11.4 | 27.0 | 183 | 61.4 | 116.4 | 16,292 |
-| adaptive | 6000 | 11.6 | 26.6 | 2991 | 63.0 | 141.9 | 15,884 |
+| fixed | 6000 | 5.3 | 17.2 | 660 | 48.6 | 183.9 | 20,557 |
+| as_only | 6000 | 12.7 | 41.3 | 696 | 59.8 | 237.2 | 16,725 |
+| adaptive | 6000 | 12.7 | 35.7 | 277 | 59.6 | 196.9 | 16,779 |
 
 Position-limit breaches across all runs: **0**
 
-Runtime: 35.6 s
+Runtime: 30.1 s
